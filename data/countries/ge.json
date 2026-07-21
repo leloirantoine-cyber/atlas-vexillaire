@@ -1,0 +1,21 @@
+{
+  "code": "ge",
+  "name": "Géorgie",
+  "continent": "Europe",
+  "lat": 42.3154,
+  "lng": 43.3569,
+  "adopted": "14 janvier 2004",
+  "colors": [
+    { "label": "Fond blanc", "meaning": "La paix et la pureté." },
+    { "label": "Croix rouges", "meaning": "La foi chrétienne, socle de l'identité nationale géorgienne." }
+  ],
+  "symbols": [
+    { "label": "Grande croix centrale", "meaning": "La croix de Saint-Georges, saint patron de la Géorgie." },
+    { "label": "Quatre petites croix (bolnur-katskhuri)", "meaning": "Motif héraldique médiéval, présent sur des bannières et monuments géorgiens depuis le Moyen Âge." }
+  ],
+  "origin": "Ce drapeau reprend une bannière utilisée par des royaumes géorgiens médiévaux. Il a été ressuscité en 2004 au lendemain de la « révolution des roses » menée par Mikheil Saakachvili, pour renouer avec la continuité historique et l'identité chrétienne du pays après la période soviétique.",
+  "alts": [
+    { "name": "Tricolore de 1990–2004", "era": "1990–2004", "desc": "Bandes horizontales marron-noir-blanc dessinées par Zurab Rtvelishvili, reprenant le drapeau de la République démocratique de Géorgie (1918–1921) — remplacé par le drapeau aux cinq croix." },
+    { "name": "Drapeau de la RSS de Géorgie", "era": "1951–1990", "desc": "Fond rouge soviétique avec bande bleue et éléments dorés, canton marteau et faucille — abandonné après l'indépendance de 1991." }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "code": "za",
+  "name": "Afrique du Sud",
+  "continent": "Afrique",
+  "lat": -30.5595,
+  "lng": 22.9375,
+  "adopted": "27 avril 1994",
+  "colors": [
+    { "label": "Noir, vert, or", "meaning": "Couleurs historiquement associées à l'ANC et au mouvement de libération." },
+    { "label": "Rouge, blanc, bleu", "meaning": "Couleurs héritées de l'ancien drapeau colonial et néerlandais/britannique." }
+  ],
+  "symbols": [
+    { "label": "Convergence en Y", "meaning": "Selon la description officielle : « la convergence d'éléments divers de la société sud-africaine, prenant la voie de l'unité »." }
+  ],
+  "origin": "Conçu en une semaine par le héraut d'État Fred Brownell pour la première élection démocratique de 1994, ce drapeau fusionne délibérément les couleurs des deux héritages politiques du pays sans imposer de signification fixe à chaque couleur — un choix volontaire pour ne favoriser aucune communauté dans un contexte de transition sensible.",
+  "alts": [
+    { "name": "Drapeau de l'apartheid", "era": "1928–1994", "desc": "Tricolore horizontal orange-blanc-bleu néerlandais, avec trois petits drapeaux au centre (Union Jack, État libre d'Orange, République du Transvaal) — retiré pour son association avec le régime d'apartheid." },
+    { "name": "Finalistes du concours de 1993", "era": "Proposition 1993", "desc": "Plusieurs projets combinaient le drapeau de l'ANC à l'ancien drapeau, ou intégraient un protée (fleur nationale) ou un springbok ; écartés faute de temps pour un consensus plus large avant les élections." }
+  ]
+}

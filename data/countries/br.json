@@ -1,0 +1,21 @@
+{
+  "code": "br",
+  "name": "Brésil",
+  "continent": "Amériques",
+  "lat": -14.2350,
+  "lng": -51.9253,
+  "adopted": "19 novembre 1889",
+  "colors": [
+    { "label": "Vert", "meaning": "La maison de Bragance, dynastie impériale de l'empereur Pierre Ier." },
+    { "label": "Jaune", "meaning": "La maison de Habsbourg, dynastie autrichienne de l'impératrice Maria Leopoldina." }
+  ],
+  "symbols": [
+    { "label": "Globe céleste bleu, 27 étoiles", "meaning": "Une étoile par État plus le district fédéral, disposées pour reproduire le ciel au-dessus de Rio de Janeiro au moment précis de la proclamation de la République (15 novembre 1889, 8h30)." },
+    { "label": "Devise « Ordem e Progresso »", "meaning": "« Ordre et Progrès », empruntée à la philosophie positiviste d'Auguste Comte, influente parmi les officiers républicains fondateurs." }
+  ],
+  "origin": "Adopté quatre jours après la proclamation de la République, ce drapeau reprend le fond vert et jaune du drapeau impérial pour assurer une continuité visuelle, mais remplace les armoiries impériales par un globe étoilé et une devise positiviste marquant la rupture avec la monarchie.",
+  "alts": [
+    { "name": "Drapeau impérial du Brésil", "era": "1822–1889", "desc": "Même fond vert avec losange jaune, mais armoiries impériales au centre (sphère armillaire, couronne, branches de café et de tabac) — abandonnées à la chute de l'Empire." },
+    { "name": "Proposition républicaine provisoire", "era": "15–19 novembre 1889", "desc": "Brièvement envisagé : un drapeau à bandes et étoiles calqué sur celui des États-Unis, jugé trop imitatif et abandonné en quatre jours au profit du dessin actuel." }
+  ]
+}

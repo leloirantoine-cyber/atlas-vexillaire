@@ -1,0 +1,21 @@
+{
+  "code": "np",
+  "name": "Népal",
+  "continent": "Asie",
+  "lat": 28.3949,
+  "lng": 84.1240,
+  "adopted": "Forme géométrique codifiée en 1962 — pennant utilisé depuis le XIXe siècle",
+  "colors": [
+    { "label": "Rouge cramoisi", "meaning": "Couleur nationale : le courage, et le rhododendron, fleur nationale du Népal." },
+    { "label": "Bordure bleue", "meaning": "La paix et l'harmonie." }
+  ],
+  "symbols": [
+    { "label": "Lune (haut)", "meaning": "La fraîcheur et la pureté des cieux himalayens." },
+    { "label": "Soleil (bas)", "meaning": "La chaleur et la détermination du peuple népalais." }
+  ],
+  "origin": "Le drapeau du Népal est le seul drapeau national au monde qui n'est pas rectangulaire : il résulte de la superposition de deux fanions triangulaires (pennants), autrefois portés séparément par deux branches rivales de la dynastie royale. Sa forme actuelle a été fixée avec précision géométrique — compas et règle — dans la constitution de 1962, ce qui en fait un symbole défini mathématiquement plutôt que dessiné librement.",
+  "alts": [
+    { "name": "Version antérieure à 1962", "era": "Avant 1962", "desc": "La lune et le soleil étaient représentés avec des visages humains, un style plus ornemental, simplifié en 1962 pour faciliter une reproduction uniforme." },
+    { "name": "Proposition rectangulaire", "era": "Usage informel", "desc": "Des versions rectangulaires circulent parfois de façon non officielle pour l'affichage international, mais la constitution fixe la forme en fanion comme seule forme légale." }
+  ]
+}

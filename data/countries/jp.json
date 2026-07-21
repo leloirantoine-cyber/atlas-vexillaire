@@ -1,0 +1,20 @@
+{
+  "code": "jp",
+  "name": "Japon",
+  "continent": "Asie",
+  "lat": 36.2048,
+  "lng": 138.2529,
+  "adopted": "13 août 1999 (codification légale), usage de facto depuis 1870",
+  "colors": [
+    { "label": "Blanc", "meaning": "L'honnêteté et la pureté." },
+    { "label": "Rouge", "meaning": "La sincérité et la ferveur." }
+  ],
+  "symbols": [
+    { "label": "Disque rouge « Hinomaru »", "meaning": "Le soleil, en référence à la déesse Amaterasu, ancêtre mythologique de la lignée impériale, et à l'identité du Japon comme « pays du soleil levant »." }
+  ],
+  "origin": "Le motif solaire orne bannières et éventails depuis l'époque des samouraïs médiévaux. Il devient pavillon officiel des navires marchands en 1870, mais ne sera codifié par la loi qu'en 1999, après un long débat public lié aux connotations laissées par son usage militaire durant la Seconde Guerre mondiale.",
+  "alts": [
+    { "name": "Pavillon du Soleil Levant", "era": "Usage militaire", "desc": "Disque rouge entouré de 16 rayons, utilisé par l'armée et la marine impériales, aujourd'hui encore par les Forces d'autodéfense japonaises — controversé en Corée du Sud et en Chine en raison de son passé militaire." },
+    { "name": "Bannières de clans (daimyo)", "era": "Avant l'ère Meiji", "desc": "De nombreux clans féodaux arboraient des variantes du motif solaire avant la standardisation nationale du XIXe siècle." }
+  ]
+}

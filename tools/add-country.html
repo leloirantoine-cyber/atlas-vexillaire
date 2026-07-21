@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajouter une fiche pays — Atlas Vexillaire</title>
+<style>
+  body{ font-family: -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 30px 20px 80px; color:#1a1a1a; background:#faf8f2; }
+  h1{ font-size: 22px; margin-bottom: 4px; }
+  p.help{ color:#666; font-size:14px; margin-top:0; }
+  fieldset{ border:1px solid #ddd; border-radius:6px; padding:16px 18px; margin-bottom:18px; }
+  legend{ font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:#555; padding:0 6px; }
+  label{ display:block; font-size:13px; font-weight:600; margin-top:12px; margin-bottom:4px; }
+  input[type=text], input[type=number], textarea{
+    width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:inherit;
+  }
+  textarea{ min-height:70px; resize:vertical; }
+  .row{ display:flex; gap:12px; }
+  .row > div{ flex:1; }
+  .repeat-block{ border:1px dashed #bbb; border-radius:4px; padding:10px; margin-top:10px; position:relative; }
+  .repeat-block button.remove{
+    position:absolute; top:6px; right:6px; background:#e5453c; color:#fff; border:none;
+    border-radius:3px; padding:3px 8px; font-size:11px; cursor:pointer;
+  }
+  button.add{
+    margin-top:10px; background:#2f5d5a; color:#fff; border:none; padding:7px 14px;
+    border-radius:4px; font-size:13px; cursor:pointer;
+  }
+  button.generate{
+    display:block; width:100%; margin-top:24px; background:#16233A; color:#fff;
+    border:none; padding:14px; border-radius:6px; font-size:15px; font-weight:600; cursor:pointer;
+  }
+  button.generate:hover{ background:#0d1626; }
+  #output{ margin-top:24px; }
+  #output textarea{ min-height:280px; font-family:"IBM Plex Mono", monospace; font-size:12.5px; background:#fff; }
+  #status{ font-size:13px; margin-top:8px; font-weight:600; }
+  #status.ok{ color:#2f7d3a; }
+  #status.err{ color:#c0392b; }
+  .copy-btn{ margin-top:8px; background:#C9A227; border:none; padding:8px 14px; border-radius:4px; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+  <h1>Ajouter une fiche pays</h1>
+  <p class="help">Remplis les champs ci-dessous, clique sur « Générer le JSON », copie le résultat dans un nouveau fichier <code>data/countries/[code].json</code>, puis lance <code>node tools/build.js</code>.</p>
+
+  <fieldset>
+    <legend>Informations générales</legend>
+    <div class="row">
+      <div>
+        <label for="code">Code pays (2 lettres, ex: np)</label>
+        <input type="text" id="code" maxlength="2" placeholder="np">
+      </div>
+      <div>
+        <label for="name">Nom du pays</label>
+        <input type="text" id="name" placeholder="Népal">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="continent">Continent</label>
+        <input type="text" id="continent" placeholder="Asie / Afrique / Amériques / Europe / Océanie">
+      </div>
+      <div>
+        <label for="adopted">Date d'adoption</label>
+        <input type="text" id="adopted" placeholder="15 février 1965">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="lat">Latitude</label>
+        <input type="number" step="0.0001" id="lat" placeholder="28.3949">
+      </div>
+      <div>
+        <label for="lng">Longitude</label>
+        <input type="number" step="0.0001" id="lng" placeholder="84.1240">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Couleurs</legend>
+    <div id="colors-list"></div>
+    <button type="button" class="add" onclick="addRepeat('colors-list', ['label','meaning'], ['Nom de la couleur','Signification'])">+ Ajouter une couleur</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Symboles</legend>
+    <div id="symbols-list"></div>
+    <button type="button" class="add" onclick="addRepeat('symbols-list', ['label','meaning'], ['Nom du symbole','Signification'])">+ Ajouter un symbole</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Origine</legend>
+    <label for="origin">Texte expliquant l'origine du drapeau</label>
+    <textarea id="origin" placeholder="Racontez l'histoire du drapeau..."></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Drapeaux alternatifs / historiques</legend>
+    <div id="alts-list"></div>
+    <button type="button" class="add" onclick="addAlt()">+ Ajouter un drapeau alternatif</button>
+  </fieldset>
+
+  <button class="generate" onclick="generate()">Générer le JSON</button>
+
+  <div id="output" style="display:none">
+    <label>JSON généré — copie-le dans <code>data/countries/[code].json</code></label>
+    <textarea id="json-result" readonly></textarea>
+    <button class="copy-btn" onclick="copyResult()">Copier dans le presse-papier</button>
+    <div id="status"></div>
+  </div>
+
+<script>
+function addRepeat(containerId, fields, placeholders){
+  const container = document.getElementById(containerId);
+  const block = document.createElement('div');
+  block.className = 'repeat-block';
+  block.innerHTML = `
+    <button type="button" class="remove" onclick="this.parentElement.remove()">Supprimer</button>
+    ${fields.map((f,i)=>`
+      <label>${placeholders[i]}</label>
+      <input type="text" data-field="${f}">
+    `).join('')}
+  `;
+  container.appendChild(block);
+}
+
+function addAlt(){
+  const container = document.getElementById('alts-list');
+  const block = document.createElement('div');
+  block.className = 'repeat-block';
+  block.innerHTML = `
+    <button type="button" class="remove" onclick="this.parentElement.remove()">Supprimer</button>
+    <label>Nom du drapeau alternatif</label>
+    <input type="text" data-field="name">
+    <label>Période / contexte</label>
+    <input type="text" data-field="era">
+    <label>Description</label>
+    <textarea data-field="desc"></textarea>
+  `;
+  container.appendChild(block);
+}
+
+// Pré-remplir avec un champ de chaque type pour ne pas partir de zéro
+addRepeat('colors-list', ['label','meaning'], ['Nom de la couleur','Signification']);
+addRepeat('symbols-list', ['label','meaning'], ['Nom du symbole','Signification']);
+addAlt();
+
+function collectRepeat(containerId){
+  const blocks = document.querySelectorAll(`#${containerId} .repeat-block`);
+  const result = [];
+  blocks.forEach(b=>{
+    const entry = {};
+    let hasContent = false;
+    b.querySelectorAll('[data-field]').forEach(input=>{
+      const val = input.value.trim();
+      entry[input.dataset.field] = val;
+      if(val) hasContent = true;
+    });
+    if(hasContent) result.push(entry);
+  });
+  return result;
+}
+
+function generate(){
+  const status = document.getElementById('status');
+  const code = document.getElementById('code').value.trim().toLowerCase();
+  const name = document.getElementById('name').value.trim();
+  const continent = document.getElementById('continent').value.trim();
+  const adopted = document.getElementById('adopted').value.trim();
+  const lat = parseFloat(document.getElementById('lat').value);
+  const lng = parseFloat(document.getElementById('lng').value);
+  const origin = document.getElementById('origin').value.trim();
+  const colors = collectRepeat('colors-list');
+  const symbols = collectRepeat('symbols-list');
+  const alts = collectRepeat('alts-list');
+
+  // Validation légère côté formulaire (le script build.js refera une validation complète)
+  const problems = [];
+  if(!/^[a-z]{2}$/.test(code)) problems.push('Le code pays doit faire exactement 2 lettres minuscules.');
+  if(!name) problems.push('Le nom du pays est requis.');
+  if(!continent) problems.push('Le continent est requis.');
+  if(!adopted) problems.push('La date d\\'adoption est requise.');
+  if(isNaN(lat) || lat < -90 || lat > 90) problems.push('La latitude doit être un nombre entre -90 et 90.');
+  if(isNaN(lng) || lng < -180 || lng > 180) problems.push('La longitude doit être un nombre entre -180 et 180.');
+  if(!origin) problems.push('Le texte d\\'origine est requis.');
+  if(colors.length === 0) problems.push('Ajoute au moins une couleur.');
+
+  const output = document.getElementById('output');
+  if(problems.length > 0){
+    output.style.display = 'block';
+    document.getElementById('json-result').value = '';
+    status.className = 'err';
+    status.textContent = '✗ ' + problems.join(' ');
+    return;
+  }
+
+  const entry = { code, name, continent, lat, lng, adopted, colors, symbols, origin, alts };
+  document.getElementById('json-result').value = JSON.stringify(entry, null, 2);
+  output.style.display = 'block';
+  status.className = 'ok';
+  status.textContent = `✓ JSON généré. Enregistre-le sous data/countries/${code}.json`;
+}
+
+function copyResult(){
+  const ta = document.getElementById('json-result');
+  ta.select();
+  document.execCommand('copy');
+  const status = document.getElementById('status');
+  status.className = 'ok';
+  status.textContent = '✓ Copié dans le presse-papier.';
+}
+</script>
+</body>
+</html>

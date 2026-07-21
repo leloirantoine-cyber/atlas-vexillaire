@@ -1,0 +1,23 @@
+{
+  "code": "mz",
+  "name": "Mozambique",
+  "continent": "Afrique",
+  "lat": -18.6657,
+  "lng": 35.5296,
+  "adopted": "1er mai 1983",
+  "colors": [
+    { "label": "Vert", "meaning": "La fertilité et les terres agricoles." },
+    { "label": "Noir", "meaning": "Le continent africain." },
+    { "label": "Jaune", "meaning": "Les richesses minérales du pays." },
+    { "label": "Liseré blanc", "meaning": "La paix." },
+    { "label": "Triangle rouge", "meaning": "Le sang versé pendant la lutte de libération." }
+  ],
+  "symbols": [
+    { "label": "Kalachnikov et houe croisées, livre ouvert, étoile", "meaning": "La défense (fusil), l'agriculture (houe), l'éducation (livre) et l'internationalisme socialiste (étoile) — l'un des rares drapeaux nationaux à représenter une arme à feu moderne." }
+  ],
+  "origin": "Ce drapeau dérive directement de celui du FRELIMO, le Front de libération du Mozambique, qui a mené la guerre d'indépendance contre le Portugal puis dirigé le pays. Il conserve délibérément l'iconographie révolutionnaire du mouvement.",
+  "alts": [
+    { "name": "Drapeau du FRELIMO", "era": "Avant 1983", "desc": "Mêmes bandes vert-noir-jaune, sans l'emblème central au fusil, à la houe et au livre — drapeau du mouvement de libération avant la codification du drapeau national définitif." },
+    { "name": "Variantes transitoires", "era": "1975–1983", "desc": "Plusieurs versions ont circulé durant les premières années de l'indépendance, avant que proportions et emblème ne soient fixés par la loi en 1983." }
+  ]
+}
