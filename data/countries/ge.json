@@ -1,5 +1,6 @@
 {
   "code": "ge",
+  "isoNumeric": "268",
   "name": "Géorgie",
   "continent": "Europe",
   "lat": 42.3154,
@@ -15,7 +16,7 @@
   ],
   "origin": "Ce drapeau reprend une bannière utilisée par des royaumes géorgiens médiévaux. Il a été ressuscité en 2004 au lendemain de la « révolution des roses » menée par Mikheil Saakachvili, pour renouer avec la continuité historique et l'identité chrétienne du pays après la période soviétique.",
   "alts": [
-    { "name": "Tricolore de 1990–2004", "era": "1990–2004", "desc": "Bandes horizontales marron-noir-blanc dessinées par Zurab Rtvelishvili, reprenant le drapeau de la République démocratique de Géorgie (1918–1921) — remplacé par le drapeau aux cinq croix." },
+    { "name": "Tricolore de 1990–2004", "era": "1990–2004", "desc": "Bandes horizontales marron-noir-blanc dessinées par Zurab Rtvelishvili, reprenant le drapeau de la République démocratique de Géorgie (1918–1921) — remplacé par le drapeau aux cinq croix.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Georgia_(1990%E2%80%932004).svg" },
     { "name": "Drapeau de la RSS de Géorgie", "era": "1951–1990", "desc": "Fond rouge soviétique avec bande bleue et éléments dorés, canton marteau et faucille — abandonné après l'indépendance de 1991." }
   ]
 }

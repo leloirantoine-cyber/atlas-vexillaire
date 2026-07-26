@@ -1,5 +1,6 @@
 {
   "code": "ke",
+  "isoNumeric": "404",
   "name": "Kenya",
   "continent": "Afrique",
   "lat": -0.0236,
@@ -17,6 +18,6 @@
   "origin": "Directement adapté du drapeau de la KANU (Kenya African National Union), le parti qui a mené le mouvement d'indépendance. Les liserés blancs ont été ajoutés pour distinguer le symbole national du drapeau partisan et représenter l'ensemble des Kényans, au-delà de la seule KANU.",
   "alts": [
     { "name": "Drapeau de la KANU", "era": "Avant 1963", "desc": "Mêmes bandes noir-rouge-vert, sans bouclier ni liseré blanc — drapeau du parti indépendantiste avant de devenir symbole national." },
-    { "name": "Union Jack colonial", "era": "Avant 1963", "desc": "Pavillon britannique arboré durant la période coloniale, avant l'indépendance du Kenya." }
+    { "name": "Union Jack colonial", "era": "Avant 1963", "desc": "Pavillon britannique arboré durant la période coloniale, avant l'indépendance du Kenya.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kenya_(1921%E2%80%931963).svg" }
   ]
 }

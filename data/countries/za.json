@@ -1,5 +1,6 @@
 {
   "code": "za",
+  "isoNumeric": "710",
   "name": "Afrique du Sud",
   "continent": "Afrique",
   "lat": -30.5595,
@@ -14,7 +15,7 @@
   ],
   "origin": "Conçu en une semaine par le héraut d'État Fred Brownell pour la première élection démocratique de 1994, ce drapeau fusionne délibérément les couleurs des deux héritages politiques du pays sans imposer de signification fixe à chaque couleur — un choix volontaire pour ne favoriser aucune communauté dans un contexte de transition sensible.",
   "alts": [
-    { "name": "Drapeau de l'apartheid", "era": "1928–1994", "desc": "Tricolore horizontal orange-blanc-bleu néerlandais, avec trois petits drapeaux au centre (Union Jack, État libre d'Orange, République du Transvaal) — retiré pour son association avec le régime d'apartheid." },
+    { "name": "Drapeau de l'apartheid", "era": "1928–1994", "desc": "Tricolore horizontal orange-blanc-bleu néerlandais, avec trois petits drapeaux au centre (Union Jack, État libre d'Orange, République du Transvaal) — retiré pour son association avec le régime d'apartheid.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_South_Africa_(1928%E2%80%931994,_dark_colors).svg" },
     { "name": "Finalistes du concours de 1993", "era": "Proposition 1993", "desc": "Plusieurs projets combinaient le drapeau de l'ANC à l'ancien drapeau, ou intégraient un protée (fleur nationale) ou un springbok ; écartés faute de temps pour un consensus plus large avant les élections." }
   ]
 }

@@ -1,6 +1,7 @@
 [
   {
     "code": "za",
+    "isoNumeric": "710",
     "name": "Afrique du Sud",
     "continent": "Afrique",
     "lat": -30.5595,
@@ -27,7 +28,8 @@
       {
         "name": "Drapeau de l'apartheid",
         "era": "1928–1994",
-        "desc": "Tricolore horizontal orange-blanc-bleu néerlandais, avec trois petits drapeaux au centre (Union Jack, État libre d'Orange, République du Transvaal) — retiré pour son association avec le régime d'apartheid."
+        "desc": "Tricolore horizontal orange-blanc-bleu néerlandais, avec trois petits drapeaux au centre (Union Jack, État libre d'Orange, République du Transvaal) — retiré pour son association avec le régime d'apartheid.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_South_Africa_(1928%E2%80%931994,_dark_colors).svg"
       },
       {
         "name": "Finalistes du concours de 1993",
@@ -38,6 +40,7 @@
   },
   {
     "code": "br",
+    "isoNumeric": "076",
     "name": "Brésil",
     "continent": "Amériques",
     "lat": -14.235,
@@ -68,7 +71,8 @@
       {
         "name": "Drapeau impérial du Brésil",
         "era": "1822–1889",
-        "desc": "Même fond vert avec losange jaune, mais armoiries impériales au centre (sphère armillaire, couronne, branches de café et de tabac) — abandonnées à la chute de l'Empire."
+        "desc": "Même fond vert avec losange jaune, mais armoiries impériales au centre (sphère armillaire, couronne, branches de café et de tabac) — abandonnées à la chute de l'Empire.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil_(1853-1889).svg"
       },
       {
         "name": "Proposition républicaine provisoire",
@@ -79,6 +83,7 @@
   },
   {
     "code": "ca",
+    "isoNumeric": "124",
     "name": "Canada",
     "continent": "Amériques",
     "lat": 56.1304,
@@ -105,7 +110,8 @@
       {
         "name": "Red Ensign canadien",
         "era": "1957–1965",
-        "desc": "Ancien drapeau de facto : l'Union Jack en canton et un écu aux emblèmes anglais, français, écossais et irlandais — jugé trop colonial pour représenter la nation moderne."
+        "desc": "Ancien drapeau de facto : l'Union Jack en canton et un écu aux emblèmes anglais, français, écossais et irlandais — jugé trop colonial pour représenter la nation moderne.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Canada_(1957%E2%80%931965).svg"
       },
       {
         "name": "Le « Pearson Pennant »",
@@ -121,6 +127,7 @@
   },
   {
     "code": "ge",
+    "isoNumeric": "268",
     "name": "Géorgie",
     "continent": "Europe",
     "lat": 42.3154,
@@ -151,7 +158,8 @@
       {
         "name": "Tricolore de 1990–2004",
         "era": "1990–2004",
-        "desc": "Bandes horizontales marron-noir-blanc dessinées par Zurab Rtvelishvili, reprenant le drapeau de la République démocratique de Géorgie (1918–1921) — remplacé par le drapeau aux cinq croix."
+        "desc": "Bandes horizontales marron-noir-blanc dessinées par Zurab Rtvelishvili, reprenant le drapeau de la République démocratique de Géorgie (1918–1921) — remplacé par le drapeau aux cinq croix.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Georgia_(1990%E2%80%932004).svg"
       },
       {
         "name": "Drapeau de la RSS de Géorgie",
@@ -162,6 +170,7 @@
   },
   {
     "code": "jp",
+    "isoNumeric": "392",
     "name": "Japon",
     "continent": "Asie",
     "lat": 36.2048,
@@ -188,7 +197,8 @@
       {
         "name": "Pavillon du Soleil Levant",
         "era": "Usage militaire",
-        "desc": "Disque rouge entouré de 16 rayons, utilisé par l'armée et la marine impériales, aujourd'hui encore par les Forces d'autodéfense japonaises — controversé en Corée du Sud et en Chine en raison de son passé militaire."
+        "desc": "Disque rouge entouré de 16 rayons, utilisé par l'armée et la marine impériales, aujourd'hui encore par les Forces d'autodéfense japonaises — controversé en Corée du Sud et en Chine en raison de son passé militaire.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Naval_Ensign_of_Japan.svg"
       },
       {
         "name": "Bannières de clans (daimyo)",
@@ -199,6 +209,7 @@
   },
   {
     "code": "ke",
+    "isoNumeric": "404",
     "name": "Kenya",
     "continent": "Afrique",
     "lat": -0.0236,
@@ -238,12 +249,14 @@
       {
         "name": "Union Jack colonial",
         "era": "Avant 1963",
-        "desc": "Pavillon britannique arboré durant la période coloniale, avant l'indépendance du Kenya."
+        "desc": "Pavillon britannique arboré durant la période coloniale, avant l'indépendance du Kenya.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kenya_(1921%E2%80%931963).svg"
       }
     ]
   },
   {
     "code": "mz",
+    "isoNumeric": "508",
     "name": "Mozambique",
     "continent": "Afrique",
     "lat": -18.6657,
@@ -282,7 +295,8 @@
       {
         "name": "Drapeau du FRELIMO",
         "era": "Avant 1983",
-        "desc": "Mêmes bandes vert-noir-jaune, sans l'emblème central au fusil, à la houe et au livre — drapeau du mouvement de libération avant la codification du drapeau national définitif."
+        "desc": "Mêmes bandes vert-noir-jaune, sans l'emblème central au fusil, à la houe et au livre — drapeau du mouvement de libération avant la codification du drapeau national définitif.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_FRELIMO_(until_2004).svg"
       },
       {
         "name": "Variantes transitoires",
@@ -293,6 +307,7 @@
   },
   {
     "code": "np",
+    "isoNumeric": "524",
     "name": "Népal",
     "continent": "Asie",
     "lat": 28.3949,
@@ -323,7 +338,8 @@
       {
         "name": "Version antérieure à 1962",
         "era": "Avant 1962",
-        "desc": "La lune et le soleil étaient représentés avec des visages humains, un style plus ornemental, simplifié en 1962 pour faciliter une reproduction uniforme."
+        "desc": "La lune et le soleil étaient représentés avec des visages humains, un style plus ornemental, simplifié en 1962 pour faciliter une reproduction uniforme.",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Nepal_(1743%E2%80%931962).svg"
       },
       {
         "name": "Proposition rectangulaire",

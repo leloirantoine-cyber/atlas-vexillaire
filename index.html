@@ -6,8 +6,8 @@
 <title>Atlas Vexillaire — Répertoire des drapeaux du monde</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
   :root{
     --ink:#16233A;
@@ -185,8 +185,46 @@
 
   /* ---------- MAIN ---------- */
   main.stage{ position:relative; }
-  #map{ width:100%; height: 620px; filter: sepia(18%) saturate(65%) brightness(1.03); }
-  .leaflet-container{ background:var(--parchment-2) !important; }
+  #globe-container{
+    width:100%; height: 620px;
+    display:flex; align-items:center; justify-content:center;
+    cursor: grab;
+    background: radial-gradient(ellipse at 50% 40%, #E9DEC4 0%, var(--parchment-2) 70%);
+  }
+  #globe-container.grabbing{ cursor: grabbing; }
+  #globe-container.hidden{ display:none; }
+  #globe{ width: auto; height: 100%; max-width: 100%; }
+  .country-path{
+    stroke: rgba(22,35,58,0.35);
+    stroke-width: 0.4;
+    transition: fill .12s;
+  }
+  .country-path.documented{ fill: #C9BB93; cursor:pointer; }
+  .country-path.documented:hover{ fill: var(--gold); }
+  .country-path.undocumented{ fill: #DCD3B4; }
+  .globe-sphere{ fill: url(#ocean-gradient); }
+  .globe-graticule{ fill:none; stroke: rgba(22,35,58,0.08); stroke-width:0.5; }
+  .globe-tooltip{
+    position:absolute;
+    pointer-events:none;
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 2px;
+    transform: translate(-50%, -130%);
+    white-space: nowrap;
+    opacity:0;
+    transition: opacity .1s;
+    z-index: 5;
+  }
+  .globe-hint{
+    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11px; color:#7a7869;
+    text-transform:uppercase; letter-spacing:.06em;
+    pointer-events:none;
+  }
 
   .grid-view{
     display:none;
@@ -195,7 +233,6 @@
     padding: 30px;
   }
   .grid-view.active{ display:grid; }
-  #map.hidden{ display:none; }
 
   .specimen{
     cursor:pointer;
@@ -370,7 +407,7 @@
 
     <h2 style="margin-top:22px;">Affichage</h2>
     <div class="view-toggle">
-      <button id="btn-map" class="active">Carte</button>
+      <button id="btn-map" class="active">Globe</button>
       <button id="btn-grid">Grille</button>
     </div>
 
@@ -379,12 +416,16 @@
   </aside>
 
   <main class="stage">
-    <div id="map"></div>
+    <div id="globe-container">
+      <svg id="globe"></svg>
+      <div class="globe-tooltip" id="globe-tooltip"></div>
+      <div class="globe-hint">Glisser pour faire pivoter</div>
+    </div>
     <div class="grid-view" id="grid-view"></div>
   </main>
 </div>
 
-<footer>Prototype — 8 entrées sur ~195 prévues · Fait à la main, une bannière à la fois</footer>
+<footer>Prototype — 8 entrées sur ~195 prévues · Fait à la main, une bannière à la fois · <a href="credits.html" style="color:inherit;">Crédits & attributions</a></footer>
 
 <div class="overlay" id="overlay"></div>
 <div class="panel" id="panel">
@@ -432,6 +473,7 @@ async function loadData(){
   continents = [...new Set(DATA.map(d=>d.continent))];
   buildFilters();
   render();
+  loadGlobe();
 }
 
 // ---------- Filters ----------
@@ -465,32 +507,132 @@ function filteredData(){
   });
 }
 
-// ---------- Map ----------
-const map = L.map('map', {scrollWheelZoom:true}).setView([15,10], 2);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution:'&copy; OpenStreetMap',
-  maxZoom:8
-}).addTo(map);
-let markers = [];
+// ---------- Globe (projection orthographique d3.js) ----------
+const GLOBE_WIDTH = 620, GLOBE_HEIGHT = 620;
+const globeSvg = d3.select('#globe')
+  .attr('viewBox', `0 0 ${GLOBE_WIDTH} ${GLOBE_HEIGHT}`);
 
-function flagUrl(code, size){ return `https://flagcdn.com/${size}/${code}.png`; }
+// Dégradé radial simulant un éclairage doux (le "ombragé" demandé)
+const defs = globeSvg.append('defs');
+const oceanGradient = defs.append('radialGradient')
+  .attr('id', 'ocean-gradient')
+  .attr('cx', '38%').attr('cy', '32%');
+oceanGradient.append('stop').attr('offset', '0%').attr('stop-color', '#EFE6D3');
+oceanGradient.append('stop').attr('offset', '65%').attr('stop-color', '#D8CBA0');
+oceanGradient.append('stop').attr('offset', '100%').attr('stop-color', '#A99C74');
 
-function renderMap(){
-  markers.forEach(m=>map.removeLayer(m));
-  markers = [];
-  filteredData().forEach(d=>{
-    const icon = L.icon({
-      iconUrl: flagUrl(d.code,'w40'),
-      iconSize:[32,21],
-      iconAnchor:[16,10],
-      className:'flag-marker'
+const projection = d3.geoOrthographic()
+  .scale(295)
+  .translate([GLOBE_WIDTH / 2, GLOBE_HEIGHT / 2])
+  .rotate([-15, -12, 0])
+  .clipAngle(90);
+
+const geoPath = d3.geoPath(projection);
+const graticule = d3.geoGraticule10();
+
+globeSvg.append('path')
+  .datum({ type: 'Sphere' })
+  .attr('class', 'globe-sphere')
+  .attr('d', geoPath);
+
+globeSvg.append('path')
+  .datum(graticule)
+  .attr('class', 'globe-graticule')
+  .attr('d', geoPath);
+
+const countriesGroup = globeSvg.append('g');
+let countryPaths = null;
+let worldFeatures = [];
+
+async function loadGlobe(){
+  try{
+    const worldRes = await fetch('https://unpkg.com/world-atlas@2/countries-110m.json');
+    const world = await worldRes.json();
+    worldFeatures = topojson.feature(world, world.objects.countries).features;
+  }catch(err){
+    console.error('Impossible de charger les frontières du globe :', err);
+    return;
+  }
+  renderGlobePaths();
+  applyGlobeFilter();
+  attachGlobeDrag();
+}
+
+function isoNumericMatch(feature){
+  // topojson pays a un id numérique (ex: "076" pour le Brésil) ; on retire les zéros de tête pour comparer
+  const fid = String(feature.id).replace(/^0+/, '');
+  return DATA.find(d => String(d.isoNumeric).replace(/^0+/, '') === fid);
+}
+
+function renderGlobePaths(){
+  countryPaths = countriesGroup.selectAll('path.country-path')
+    .data(worldFeatures, d => d.id)
+    .join('path')
+    .attr('class', d => 'country-path ' + (isoNumericMatch(d) ? 'documented' : 'undocumented'))
+    .attr('d', geoPath)
+    .on('mousemove', (event, d) => {
+      const match = isoNumericMatch(d);
+      const tooltip = document.getElementById('globe-tooltip');
+      if(match){
+        const rect = document.getElementById('globe-container').getBoundingClientRect();
+        tooltip.textContent = match.name;
+        tooltip.style.left = (event.clientX - rect.left) + 'px';
+        tooltip.style.top = (event.clientY - rect.top) + 'px';
+        tooltip.style.opacity = 1;
+      }
+    })
+    .on('mouseleave', () => {
+      document.getElementById('globe-tooltip').style.opacity = 0;
+    })
+    .on('click', (event, d) => {
+      if(dragMoved) return; // évite d'ouvrir une fiche après un glissé de rotation
+      const match = isoNumericMatch(d);
+      if(match) openPanel(match);
     });
-    const m = L.marker([d.lat,d.lng], {icon}).addTo(map);
-    m.bindTooltip(d.name, {direction:'top', offset:[0,-8]});
-    m.on('click', ()=>openPanel(d));
-    markers.push(m);
+}
+
+let dragMoved = false;
+function attachGlobeDrag(){
+  const container = d3.select('#globe-container');
+  let lastX, lastY;
+
+  const dragBehavior = d3.drag()
+    .on('start', (event) => {
+      dragMoved = false;
+      lastX = event.x; lastY = event.y;
+      container.classed('grabbing', true);
+    })
+    .on('drag', (event) => {
+      const dx = event.x - lastX;
+      const dy = event.y - lastY;
+      if(Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
+      const rotate = projection.rotate();
+      const sensitivity = 0.35;
+      projection.rotate([rotate[0] + dx * sensitivity, rotate[1] - dy * sensitivity, 0]);
+      globeSvg.select('.globe-sphere').attr('d', geoPath);
+      globeSvg.select('.globe-graticule').attr('d', geoPath);
+      if(countryPaths) countryPaths.attr('d', geoPath);
+      lastX = event.x; lastY = event.y;
+    })
+    .on('end', () => {
+      container.classed('grabbing', false);
+    });
+
+  globeSvg.call(dragBehavior);
+}
+
+function applyGlobeFilter(){
+  if(!countryPaths) return;
+  const fd = filteredData();
+  const matchedCodes = new Set(fd.map(d => d.isoNumeric));
+  countryPaths.attr('opacity', d => {
+    if(!isoNumericMatch(d)) return 0.5; // pays non documentés, toujours en retrait
+    return matchedCodes.has(isoNumericMatch(d).isoNumeric) ? 1 : 0.25;
   });
 }
+
+// ---------- Utilitaire drapeaux ----------
+function flagUrl(code, size){ return `https://flagcdn.com/${size}/${code}.png`; }
 
 // ---------- Grid ----------
 function renderGrid(){
@@ -524,7 +666,7 @@ function renderCatalog(){
 }
 
 function render(){
-  renderMap();
+  applyGlobeFilter();
   renderGrid();
   renderCatalog();
 }
@@ -532,16 +674,15 @@ function render(){
 // ---------- View toggle ----------
 const btnMap = document.getElementById('btn-map');
 const btnGrid = document.getElementById('btn-grid');
-const mapEl = document.getElementById('map');
+const globeContainerEl = document.getElementById('globe-container');
 const gridEl = document.getElementById('grid-view');
 btnMap.onclick = ()=>{
   btnMap.classList.add('active'); btnGrid.classList.remove('active');
-  mapEl.classList.remove('hidden'); gridEl.classList.remove('active');
-  setTimeout(()=>map.invalidateSize(), 50);
+  globeContainerEl.classList.remove('hidden'); gridEl.classList.remove('active');
 };
 btnGrid.onclick = ()=>{
   btnGrid.classList.add('active'); btnMap.classList.remove('active');
-  mapEl.classList.add('hidden'); gridEl.classList.add('active');
+  globeContainerEl.classList.add('hidden'); gridEl.classList.add('active');
 };
 
 // ---------- Detail panel ----------

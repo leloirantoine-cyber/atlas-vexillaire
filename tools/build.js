@@ -17,7 +17,7 @@ const path = require('path');
 const COUNTRIES_DIR = path.join(__dirname, '..', 'data', 'countries');
 const OUTPUT_FILE = path.join(__dirname, '..', 'data', 'countries.json');
 
-const REQUIRED_FIELDS = ['code', 'name', 'continent', 'lat', 'lng', 'adopted', 'colors', 'symbols', 'origin', 'alts'];
+const REQUIRED_FIELDS = ['code', 'isoNumeric', 'name', 'continent', 'lat', 'lng', 'adopted', 'colors', 'symbols', 'origin', 'alts'];
 const VALID_CONTINENTS = ['Afrique', 'Amériques', 'Asie', 'Europe', 'Océanie'];
 
 let errors = [];
@@ -43,6 +43,11 @@ function validateEntry(filename, entry) {
   // Le code doit faire 2 lettres (format ISO 3166-1 alpha-2, utilisé par flagcdn.com)
   if (entry.code && !/^[a-z]{2}$/.test(entry.code)) {
     fileErrors.push(`le champ "code" doit être composé de 2 lettres minuscules (reçu : "${entry.code}")`);
+  }
+
+  // isoNumeric : 3 chiffres (ISO 3166-1 numérique), utilisé pour identifier le pays cliqué sur le globe
+  if (entry.isoNumeric && !/^\d{3}$/.test(entry.isoNumeric)) {
+    fileErrors.push(`le champ "isoNumeric" doit être composé de 3 chiffres, avec des zéros de tête si besoin (reçu : "${entry.isoNumeric}")`);
   }
 
   // Continent valide

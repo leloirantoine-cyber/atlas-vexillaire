@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crédits — Atlas Vexillaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16233A; --parchment:#EFE6D3; --charcoal:#2B2B26; --teal:#3B6E71;
+    --paper-line: rgba(22,35,58,0.14);
+    --display:'Fraunces',serif; --body:'Work Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  body{
+    margin:0; background:var(--parchment); color:var(--charcoal); font-family:var(--body);
+    background-image: radial-gradient(circle at 1px 1px, rgba(22,35,58,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .wrap{ max-width: 720px; margin: 0 auto; padding: 54px 5vw 80px; }
+  a.back{ font-family:var(--mono); font-size:12px; color:var(--teal); text-decoration:none; }
+  h1{ font-family:var(--display); font-weight:600; font-size: clamp(28px,4vw,42px); color:var(--ink); margin: 14px 0 8px; }
+  p.intro{ line-height:1.6; color:#4b4a3f; max-width:60ch; }
+  .section-label{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em;
+    color:#8a8875; margin: 34px 0 14px; border-top:1px solid var(--paper-line); padding-top:18px;
+  }
+  .credit{
+    border:1px solid var(--paper-line); background: rgba(255,255,255,0.4);
+    padding: 14px 16px; margin-bottom:10px;
+  }
+  .credit .flag-name{ font-family:var(--display); font-weight:600; font-size:16px; color:var(--ink); }
+  .credit a{ font-family:var(--mono); font-size:12px; color:var(--teal); word-break:break-all; }
+  .credit .license{ font-family:var(--mono); font-size:11px; color:#8a8875; margin-top:4px; }
+  #list{ font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Retour à l'atlas</a>
+  <h1>Crédits & attributions</h1>
+  <p class="intro">
+    Les drapeaux actuels de ce site proviennent de Flagcdn / Flagpedia (domaine public).
+    Les drapeaux historiques proviennent de Wikimedia Commons, sous licence libre — chaque fichier
+    reste soumis à la licence indiquée sur sa page d'origine. Le lien ci-dessous mène directement
+    à cette page pour chaque image, où figurent l'auteur exact et les conditions de réutilisation.
+  </p>
+  <div class="section-label">Drapeaux historiques — Wikimedia Commons</div>
+  <div id="list">Chargement…</div>
+</div>
+<script>
+fetch('data/credits.json')
+  .then(r => r.json())
+  .then(credits => {
+    const list = document.getElementById('list');
+    list.innerHTML = "";
+    credits.forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'credit';
+      el.innerHTML = `
+        <div class="flag-name">${c.flag}</div>
+        <div class="license">Source : ${c.source} — voir la page du fichier pour l'auteur et la licence exacte</div>
+        <a href="${c.url}" target="_blank" rel="noopener">${c.url}</a>
+      `;
+      list.appendChild(el);
+    });
+  })
+  .catch(() => {
+    document.getElementById('list').textContent = "Impossible de charger data/credits.json.";
+  });
+</script>
+</body>
+</html>

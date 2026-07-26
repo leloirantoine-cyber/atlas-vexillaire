@@ -1,5 +1,6 @@
 {
   "code": "jp",
+  "isoNumeric": "392",
   "name": "Japon",
   "continent": "Asie",
   "lat": 36.2048,
@@ -14,7 +15,7 @@
   ],
   "origin": "Le motif solaire orne bannières et éventails depuis l'époque des samouraïs médiévaux. Il devient pavillon officiel des navires marchands en 1870, mais ne sera codifié par la loi qu'en 1999, après un long débat public lié aux connotations laissées par son usage militaire durant la Seconde Guerre mondiale.",
   "alts": [
-    { "name": "Pavillon du Soleil Levant", "era": "Usage militaire", "desc": "Disque rouge entouré de 16 rayons, utilisé par l'armée et la marine impériales, aujourd'hui encore par les Forces d'autodéfense japonaises — controversé en Corée du Sud et en Chine en raison de son passé militaire." },
+    { "name": "Pavillon du Soleil Levant", "era": "Usage militaire", "desc": "Disque rouge entouré de 16 rayons, utilisé par l'armée et la marine impériales, aujourd'hui encore par les Forces d'autodéfense japonaises — controversé en Corée du Sud et en Chine en raison de son passé militaire.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Naval_Ensign_of_Japan.svg" },
     { "name": "Bannières de clans (daimyo)", "era": "Avant l'ère Meiji", "desc": "De nombreux clans féodaux arboraient des variantes du motif solaire avant la standardisation nationale du XIXe siècle." }
   ]
 }

@@ -1,5 +1,6 @@
 {
   "code": "mz",
+  "isoNumeric": "508",
   "name": "Mozambique",
   "continent": "Afrique",
   "lat": -18.6657,
@@ -17,7 +18,7 @@
   ],
   "origin": "Ce drapeau dérive directement de celui du FRELIMO, le Front de libération du Mozambique, qui a mené la guerre d'indépendance contre le Portugal puis dirigé le pays. Il conserve délibérément l'iconographie révolutionnaire du mouvement.",
   "alts": [
-    { "name": "Drapeau du FRELIMO", "era": "Avant 1983", "desc": "Mêmes bandes vert-noir-jaune, sans l'emblème central au fusil, à la houe et au livre — drapeau du mouvement de libération avant la codification du drapeau national définitif." },
+    { "name": "Drapeau du FRELIMO", "era": "Avant 1983", "desc": "Mêmes bandes vert-noir-jaune, sans l'emblème central au fusil, à la houe et au livre — drapeau du mouvement de libération avant la codification du drapeau national définitif.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_FRELIMO_(until_2004).svg" },
     { "name": "Variantes transitoires", "era": "1975–1983", "desc": "Plusieurs versions ont circulé durant les premières années de l'indépendance, avant que proportions et emblème ne soient fixés par la loi en 1983." }
   ]
 }

@@ -1,5 +1,6 @@
 {
   "code": "br",
+  "isoNumeric": "076",
   "name": "Brésil",
   "continent": "Amériques",
   "lat": -14.2350,
@@ -15,7 +16,7 @@
   ],
   "origin": "Adopté quatre jours après la proclamation de la République, ce drapeau reprend le fond vert et jaune du drapeau impérial pour assurer une continuité visuelle, mais remplace les armoiries impériales par un globe étoilé et une devise positiviste marquant la rupture avec la monarchie.",
   "alts": [
-    { "name": "Drapeau impérial du Brésil", "era": "1822–1889", "desc": "Même fond vert avec losange jaune, mais armoiries impériales au centre (sphère armillaire, couronne, branches de café et de tabac) — abandonnées à la chute de l'Empire." },
+    { "name": "Drapeau impérial du Brésil", "era": "1822–1889", "desc": "Même fond vert avec losange jaune, mais armoiries impériales au centre (sphère armillaire, couronne, branches de café et de tabac) — abandonnées à la chute de l'Empire.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil_(1853-1889).svg" },
     { "name": "Proposition républicaine provisoire", "era": "15–19 novembre 1889", "desc": "Brièvement envisagé : un drapeau à bandes et étoiles calqué sur celui des États-Unis, jugé trop imitatif et abandonné en quatre jours au profit du dessin actuel." }
   ]
 }

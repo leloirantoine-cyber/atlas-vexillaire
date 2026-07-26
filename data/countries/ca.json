@@ -1,5 +1,6 @@
 {
   "code": "ca",
+  "isoNumeric": "124",
   "name": "Canada",
   "continent": "Amériques",
   "lat": 56.1304,
@@ -14,7 +15,7 @@
   ],
   "origin": "Adopté à l'issue du « Grand débat sur le drapeau » de 1964, voulu par le premier ministre Lester B. Pearson pour remplacer le Red Ensign colonial, jugé trop lié à l'héritage britannique à l'heure de l'affirmation d'une identité bilingue et unifiée. Un comité parlementaire a examiné des milliers de propositions avant de retenir le dessin à une seule feuille, inspiré du drapeau du Collège militaire royal.",
   "alts": [
-    { "name": "Red Ensign canadien", "era": "1957–1965", "desc": "Ancien drapeau de facto : l'Union Jack en canton et un écu aux emblèmes anglais, français, écossais et irlandais — jugé trop colonial pour représenter la nation moderne." },
+    { "name": "Red Ensign canadien", "era": "1957–1965", "desc": "Ancien drapeau de facto : l'Union Jack en canton et un écu aux emblèmes anglais, français, écossais et irlandais — jugé trop colonial pour représenter la nation moderne.", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Canada_(1957%E2%80%931965).svg" },
     { "name": "Le « Pearson Pennant »", "era": "Proposition 1964", "desc": "Le favori du premier ministre Pearson : trois feuilles d'érable rouges encadrées de deux bandes bleues représentant les océans « d'un rivage à l'autre » — écarté par le comité au profit d'un symbole unique." },
     { "name": "Propositions à fleur de lys", "era": "Proposition 1964", "desc": "Plusieurs projets intégraient une fleur de lys pour représenter l'héritage canadien-français, écartés au profit d'un emblème jugé plus rassembleur." }
   ]
